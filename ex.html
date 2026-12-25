@@ -6,12 +6,12 @@
 <title>Feliz Navidad ✨</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-  :root { --gold:#e8c987; --cream:#fdf6e9; }
+  :root { --gold:#b8c8e0; --cream:#fdf6e9; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { height:100%; }
   body {
     font-family:'Cormorant Garamond',serif; color:var(--cream);
-    background:radial-gradient(ellipse at 50% 0%, #1d3a34 0%, #0e1f23 55%, #070f14 100%);
+    background:radial-gradient(ellipse at 50% 0%, #1c2e4a 0%, #0f1a2e 55%, #060b16 100%);
     overflow-x:hidden; display:flex; align-items:center; justify-content:center;
   }
   canvas { position:fixed; inset:0; pointer-events:none; z-index:0; }
@@ -19,18 +19,18 @@
     animation:twinkle 3s infinite ease-in-out; opacity:.2; z-index:0; }
   @keyframes twinkle { 50% { opacity:1; transform:scale(1.8); } }
   main { position:relative; z-index:1; text-align:center; padding:2rem; max-width:640px; }
-  .tree { font-size:3rem; animation:float 4s ease-in-out infinite; filter:drop-shadow(0 0 18px rgba(232,201,135,.5)); }
+  .tree { font-size:3rem; animation:float 4s ease-in-out infinite; filter:drop-shadow(0 0 18px rgba(184,200,224,.5)); }
   @keyframes float { 50% { transform:translateY(-10px); } }
   .small { letter-spacing:.5em; text-transform:uppercase; font-size:.85rem; color:var(--gold); margin:1rem 0 .5rem; }
   h1 { font-family:'Great Vibes',cursive; font-weight:400; font-size:clamp(3.5rem,13vw,7rem); line-height:1.05;
-    background:linear-gradient(120deg,#f6e3b0,#e8c987 40%,#fff3d1 60%,#d9ae5f);
+    background:linear-gradient(120deg,#e4ecf8,#b8c8e0 40%,#f4f8ff 60%,#8fa5c8);
     -webkit-background-clip:text; background-clip:text; color:transparent; }
   .line { width:90px; height:1px; margin:1.5rem auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
   button {
     font:inherit; font-size:1.2rem; letter-spacing:.15em; color:var(--gold); background:transparent;
     border:1px solid var(--gold); padding:.8rem 2rem; border-radius:999px; cursor:pointer; transition:.4s;
   }
-  button:hover { background:var(--gold); color:#0e1f23; box-shadow:0 0 30px rgba(232,201,135,.5); }
+  button:hover { background:var(--gold); color:#0f1a2e; box-shadow:0 0 30px rgba(184,200,224,.5); }
   .msg { max-height:0; opacity:0; overflow:hidden; transition:all 1.4s ease; font-size:1.35rem; font-weight:300; line-height:1.8; }
   .msg.show { max-height:600px; opacity:1; margin-top:2rem; }
   .msg p { margin-bottom:1rem; font-style:italic; }

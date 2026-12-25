@@ -18,7 +18,15 @@
   .stars span { position:fixed; width:2px; height:2px; background:var(--gold); border-radius:50%;
     animation:twinkle 3s infinite ease-in-out; opacity:.2; z-index:0; }
   @keyframes twinkle { 50% { opacity:1; transform:scale(1.8); } }
-  main { position:relative; z-index:1; text-align:center; padding:2rem; max-width:640px; }
+  body::before { content:''; position:fixed; inset:-20%; z-index:0; filter:blur(60px); opacity:.55;
+    background:radial-gradient(40% 35% at 25% 30%, #3a5a9a 0%, transparent 70%), radial-gradient(35% 30% at 75% 65%, #5b6fb5 0%, transparent 70%);
+    animation:aurora 14s ease-in-out infinite alternate; }
+  @keyframes aurora { to { transform:translate(6%,4%) scale(1.15) rotate(6deg); } }
+  main { position:relative; z-index:1; text-align:center; padding:3.5rem 2.5rem; max-width:540px; width:90%; margin:2rem auto;
+    background:rgba(255,255,255,.06); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(184,200,224,.35); border-radius:28px; box-shadow:0 25px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);
+    animation:fade 1.6s ease both; }
+  @keyframes fade { from { opacity:0; transform:translateY(20px); } }
   .tree { font-size:3rem; animation:float 4s ease-in-out infinite; filter:drop-shadow(0 0 18px rgba(184,200,224,.5)); }
   @keyframes float { 50% { transform:translateY(-10px); } }
   .small { letter-spacing:.5em; text-transform:uppercase; font-size:.85rem; color:var(--gold); margin:1rem 0 .5rem; }
@@ -41,8 +49,8 @@
 <canvas id="snow"></canvas>
 <div class="stars" id="stars"></div>
 <main>
-  <div class="tree">🎄</div>
-  <p class="small">Para ti</p>
+  <div class="tree">🌙</div>
+  <p class="small">Con cariño</p>
   <h1>Feliz Navidad</h1>
   <div class="line"></div>
   <button id="open">Abrir mensaje</button>

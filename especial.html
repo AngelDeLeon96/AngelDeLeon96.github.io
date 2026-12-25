@@ -18,19 +18,23 @@
   .stars span { position:fixed; width:2px; height:2px; background:var(--gold); border-radius:50%;
     animation:twinkle 3s infinite ease-in-out; opacity:.2; z-index:0; }
   @keyframes twinkle { 50% { opacity:1; transform:scale(1.8); } }
-  main { position:relative; z-index:1; text-align:center; padding:2rem; max-width:640px; }
+  main { position:relative; z-index:1; text-align:center; padding:3rem 2.5rem; max-width:520px; width:90%; margin:2rem auto;
+    background:linear-gradient(160deg,#fff8f3,#fbe6e8); color:#5a2a3a; --gold:#b5566d; border-radius:18px;
+    box-shadow:0 30px 70px rgba(0,0,0,.55), 0 0 0 10px rgba(255,255,255,.04); transform:rotate(-1deg); animation:rise 1.2s ease both; }
+  main::before { content:''; position:absolute; inset:12px; border:1px solid rgba(217,138,155,.6); border-radius:12px; pointer-events:none; }
+  @keyframes rise { from { opacity:0; transform:translateY(40px) rotate(-3deg); } }
   .tree { font-size:3rem; animation:float 4s ease-in-out infinite; filter:drop-shadow(0 0 18px rgba(240,184,192,.5)); }
   @keyframes float { 50% { transform:translateY(-10px); } }
   .small { letter-spacing:.5em; text-transform:uppercase; font-size:.85rem; color:var(--gold); margin:1rem 0 .5rem; }
   h1 { font-family:'Great Vibes',cursive; font-weight:400; font-size:clamp(3.5rem,13vw,7rem); line-height:1.05;
-    background:linear-gradient(120deg,#ffd9de,#f0b8c0 40%,#fff0f2 60%,#d98a9b);
+    background:linear-gradient(120deg,#d98a9b,#b5566d 40%,#e49aab 60%,#a2455c);
     -webkit-background-clip:text; background-clip:text; color:transparent; }
   .line { width:90px; height:1px; margin:1.5rem auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
   button {
     font:inherit; font-size:1.2rem; letter-spacing:.15em; color:var(--gold); background:transparent;
     border:1px solid var(--gold); padding:.8rem 2rem; border-radius:999px; cursor:pointer; transition:.4s;
   }
-  button:hover { background:var(--gold); color:#26101f; box-shadow:0 0 30px rgba(240,184,192,.5); }
+  button:hover { background:var(--gold); color:#fff; box-shadow:0 0 25px rgba(181,86,109,.4); }
   .msg { max-height:0; opacity:0; overflow:hidden; transition:all 1.4s ease; font-size:1.35rem; font-weight:300; line-height:1.8; }
   .msg.show { max-height:600px; opacity:1; margin-top:2rem; }
   .msg p { margin-bottom:1rem; font-style:italic; }

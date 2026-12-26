@@ -21,6 +21,7 @@
     background:linear-gradient(120deg,#ff9fb5,#ffd9de 50%,#ff7f9f); -webkit-background-clip:text; background-clip:text; color:transparent;
     filter:drop-shadow(0 0 25px rgba(255,127,159,.5)); animation:beat 2.4s ease-in-out infinite; }
   @keyframes beat { 50% { transform:scale(1.05); } }
+  .year { font-size:clamp(2.2rem,8vw,4rem); letter-spacing:.3em; font-weight:300; color:var(--rose); margin:0 0 1rem; }
   .msg { max-width:520px; font-size:1.3rem; font-style:italic; font-weight:300; line-height:1.8; opacity:0; transition:opacity 2s; }
   .msg.show { opacity:1; }
   .sign { font-family:'Great Vibes',cursive; font-size:2.2rem; color:var(--rose); margin-top:1rem; font-style:normal; }
@@ -34,6 +35,7 @@
 <main>
   <p class="small">Feliz Año Nuevo</p>
   <div class="name">Lissy</div>
+  <div class="year">2027</div>
   <div class="msg" id="msg">
     <!-- Edita aquí el texto y tu nombre -->
     <p>Que este nuevo año te llene de cosas bonitas, de risas y de gente que te quiera bien.</p>

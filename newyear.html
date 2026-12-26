@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Año Nuevo ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root { --gold:#f3d58a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body { background:radial-gradient(ellipse at 50% 100%, #1b1b3a 0%, #0a0a1c 60%, #03030a 100%);
+    font-family:'Cormorant Garamond',serif; color:#fff7e0; overflow:hidden; }
+  canvas { position:fixed; inset:0; }
+  main { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:2rem; pointer-events:none; }
+  .small { letter-spacing:.5em; text-transform:uppercase; font-size:.85rem; color:var(--gold); margin-bottom:.5rem; }
+  h1 { font-family:'Great Vibes',cursive; font-weight:400; font-size:clamp(3.2rem,12vw,7rem); line-height:1.05;
+    background:linear-gradient(120deg,#fff0c2,#f3d58a 40%,#fff 60%,#e0b35c); -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 40px rgba(243,213,138,.25); }
+  .year { font-size:clamp(2.5rem,9vw,5rem); letter-spacing:.3em; font-weight:300; color:var(--gold); margin:.3rem 0 1rem; }
+  .msg { max-width:520px; font-size:1.3rem; font-style:italic; font-weight:300; line-height:1.8; opacity:0; transition:opacity 2s; }
+  .msg.show { opacity:1; }
+  .sign { font-family:'Great Vibes',cursive; font-size:2.2rem; color:var(--gold); margin-top:1rem; font-style:normal; }
+  .hint { position:fixed; bottom:1.5rem; z-index:2; width:100%; text-align:center; font-size:.95rem;
+    letter-spacing:.2em; color:rgba(243,213,138,.7); animation:pulse 2.5s infinite; pointer-events:none; }
+  @keyframes pulse { 50% { opacity:.3; } }
+</style>
+</head>
+<body>
+<canvas id="fw"></canvas>
+<main>
+  <p class="small">Que empiece lo bueno</p>
+  <h1>Feliz Año Nuevo</h1>
+  <div class="year">2027</div>
+  <div class="msg" id="msg">
+    <!-- Edita aquí el texto y tu nombre -->
+    <p>Que el nuevo año te traiga salud, tranquilidad y muchos motivos para sonreír.</p>
+    <p>Ojalá cada sueño que tienes se vaya haciendo realidad.</p>
+    <p class="sign">Con cariño, Ángel ✨</p>
+  </div>
+</main>
+<div class="hint">Toca la pantalla para lanzar fuegos artificiales</div>
+<script>
+const c=document.getElementById('fw'),x=c.getContext('2d');
+let W,H;function size(){W=c.width=innerWidth;H=c.height=innerHeight;}size();addEventListener('resize',size);
+const rockets=[],sparks=[];
+const hues=[45,330,200,280,10,150];
+function launch(tx,ty){
+  rockets.push({x:tx??Math.random()*W*.8+W*.1,y:H,ty:ty??Math.random()*H*.4+H*.08,vy:-(7+Math.random()*3),hue:hues[Math.floor(Math.random()*hues.length)]});
+}
+function burst(px,py,hue){
+  const n=90,shape=Math.random();
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n,sp=shape<.35?3.5:Math.random()*4+1;
+    sparks.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,hue:hue+Math.random()*30-15,g:.035});
+  }
+}
+function frame(){
+  x.globalCompositeOperation='source-over';x.fillStyle='rgba(3,3,10,.22)';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';
+  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;r.vy*=.985;
+    x.fillStyle=`hsl(${r.hue},100%,80%)`;x.beginPath();x.arc(r.x,r.y,2,0,7);x.fill();
+    if(r.y<=r.ty||r.vy>-1.2){burst(r.x,r.y,r.hue);rockets.splice(i,1);}}
+  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vx*=.985;s.vy=s.vy*.985+s.g;s.life-=.012;
+    if(s.life<=0){sparks.splice(i,1);continue;}
+    x.fillStyle=`hsla(${s.hue},100%,65%,${s.life})`;x.beginPath();x.arc(s.x,s.y,1.8*s.life+.4,0,7);x.fill();}
+  requestAnimationFrame(frame);
+}
+frame();
+setInterval(()=>launch(),900);
+addEventListener('pointerdown',e=>{launch(e.clientX,e.clientY);launch();});
+setTimeout(()=>document.getElementById('msg').classList.add('show'),1500);
+</script>
+</body>
+</html>
